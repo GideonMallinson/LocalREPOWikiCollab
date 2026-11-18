@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
+    [Table("ValuableValue")]
     public class ValuableValue
     {
         [Key]

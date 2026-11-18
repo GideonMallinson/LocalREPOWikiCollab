@@ -20,18 +20,20 @@ namespace LocalREPOWikiDatabase.Data
         protected override void OnConfiguring(DbContextOptionsBuilder options)
             => options.UseSqlite($"Data Source={DbPath}");
 
-        public DbSet<ExplosiveMonsterDamage> ExplosiveMonsterDamages { get; set; }
-        public DbSet<Explosives> Explosives { get; set; }
-        public DbSet<Location> Locations { get; set; }
-        public DbSet<Monster> Monsters {  get; set; }
-        public DbSet<MonsterDamage> MonsterDamages { get; set; }
+        public DbSet<Monster> Monsters { get; set; }
+        public DbSet<MonsterDetectionType> MonsterDetectionTypes { get; set; }
+        public DbSet<DetectionType> DetectionTypes { get; set; }
         public DbSet<MonsterTip> MonsterTips { get; set; }
+        public DbSet<MonsterDamage> MonsterDamages { get; set; }
         public DbSet<OrbValue> OrbValues { get; set; }
-        public DbSet<Upgrade> Upgrades { get; set; }
-        public DbSet<Utility> Utilities { get; set; }
+        public DbSet<Location> Locations { get; set; }
         public DbSet<Valuable> Valuables { get; set; }
         public DbSet<ValuableValue> ValuableValues { get; set; }
-        public DbSet<Weapon> Weapons {  get; set; }
+        public DbSet<ShopItem> ShopItems { get; set; }
+        public DbSet<Drone> Drones { get; set; }
+        public DbSet<Weapon> Weapons { get; set; }
+        public DbSet<Explosive> Explosives { get; set; }
+        public DbSet<ItemMonsterDamage> ItemMonsterDamages { get; set; }
 
     }
 }

@@ -3,13 +3,18 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
-    public class ExplosiveMonsterDamage
+    [Table("Drone")]
+    public class Drone
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
-        public Monster monster { get; set; } = new();
-        public string type { get; set; } = string.Empty;
-        public int amount { get; set; }
+
+        public int shop_item_id { get; set; }
+        [ForeignKey("shop_item_id")]
+        public ShopItem shop_item { get; set; }
+
+        public int durability { get; set; }
+        
     }
 }

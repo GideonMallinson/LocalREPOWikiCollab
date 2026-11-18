@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
+    [Table("Location")]
     public class Location
     {
         [Key]

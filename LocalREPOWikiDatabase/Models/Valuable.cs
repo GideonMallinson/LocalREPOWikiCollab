@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
+    [Table("Valuable")]
     public class Valuable
     {
         [Key]
@@ -15,12 +16,20 @@ namespace LocalREPOWikiDatabase.Models
         public string effect { get; set; } = string.Empty;
         public string size { get; set; } = string.Empty;
         public string durability_type { get; set; } = string.Empty;
-        public ValuableValue value { get; set; } = new();
+        
+        public int value_id { get; set; }
+        [ForeignKey("value_id")]
+        public ValuableValue value { get; set; }
+        
         public float mass { get; set; }
         public int strength_breakpoint { get; set; }
         public string impact_damage { get; set; } = string.Empty;
-        public Location location { get; set; } = new();
-        public bool is_trap { get; set; }
+
+        public int location_id { get; set; }
+        [ForeignKey("location_id")]
+        public Location location { get; set; }
+
+        // blank trap description means not a trap
         public string trap_description { get; set; } = string.Empty;
 
     }

@@ -3,12 +3,15 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
+    [Table("MonsterTip")]
     public class MonsterTip
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
-        public Monster monster { get; set; } = new();
+        public int monster_id { get; set; }
+        [ForeignKey("monster_id")]
+        public Monster monster { get; set; }
         public string tip { get; set; } = string.Empty;
 
     }
