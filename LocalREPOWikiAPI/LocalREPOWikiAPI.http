@@ -1,0 +1,6 @@
+@LocalREPOWikiAPI_HostAddress = http://localhost:5290
+
+GET {{LocalREPOWikiAPI_HostAddress}}//api//enemy//2
+Accept: application/json
+
+###
