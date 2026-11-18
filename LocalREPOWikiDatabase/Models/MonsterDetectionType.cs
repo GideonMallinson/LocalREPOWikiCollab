@@ -1,9 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LocalREPOWikiDatabase.Models
 {
     [Table("MonsterDetectionType")]
+
+    [Index("detection_id", "monster_id", IsUnique = true)]
     public class MonsterDetectionType
     {
         [Key]
@@ -12,7 +15,7 @@ namespace LocalREPOWikiDatabase.Models
 
         public int detection_id { get; set; }
         [ForeignKey("detection_id")]
-        public DetectionType type { get; set; }
+        public DetectionType detection { get; set; }
 
         public int monster_id { get; set; }
         [ForeignKey("monster_id")]
