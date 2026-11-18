@@ -5,14 +5,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace LocalREPOWikiDatabase.Models
 {
     [Table("ValuableValue")]
-    [Index("type", IsUnique = true)]
+    [Index("type", "min_value", "max_value", IsUnique = true)]
     public class ValuableValue
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
 
-        public string type { get; set; } = string.Empty;
+        public string? type { get; set; }
         public int min_value { get; set; }
         public int max_value { get; set; }
 

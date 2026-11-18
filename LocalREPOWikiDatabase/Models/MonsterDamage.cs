@@ -13,6 +13,6 @@ namespace LocalREPOWikiDatabase.Models
         [ForeignKey("monster_id")]
         public Monster monster { get; set; }
         public string type { get; set; } = string.Empty;
-        public int amount { get; set; }
+        public int? amount { get; set; }
     }
 }
