@@ -5,7 +5,7 @@ using System.Collections.Specialized;
 
 namespace LocalREPOWikiDatabase.Data
 {
-    public class AppDbContext : DbContext
+    private class AppDbContext : DbContext
     {
 
         public string DbPath { get; }

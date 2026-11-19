@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("Monster")]
     [Index("name", IsUnique = true)]
-    public class Monster
+    internal class Monster
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

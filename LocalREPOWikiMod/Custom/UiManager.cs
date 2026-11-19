@@ -8,6 +8,7 @@ using BepInEx.Configuration;
 using LocalRepoWiki.UI;
 using LocalRepoWiki.Utilities;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LocalRepoWiki.Custom
@@ -47,7 +48,7 @@ namespace LocalRepoWiki.Custom
         /*
          * Handle opening and closing logic
          */
-        private void Update()
+        private void LateUpdate()
         {
             if (!AssetHelper.loaded)
                 return;
@@ -82,6 +83,9 @@ namespace LocalRepoWiki.Custom
          */
         private void Open()
         {
+            if (GameHelper.InLevel())
+                MenuManager.instance.PageCloseAll();
+
             Plugin.LogInfo("Opening menu!");
             SwitchPage(mainPage);
         }
@@ -89,10 +93,10 @@ namespace LocalRepoWiki.Custom
         /*
          * Revert to the previous wiki page
          */
-        private void GoBack()
+        public void GoBack()
         {
             Plugin.LogInfo("Going back!");
-            WikiPage previousPage = currentPage.GoBack();
+            WikiPage previousPage = currentPage.GoPrevious();
             Destroy(currentPage.gameObject);
             currentPage = previousPage;
         }
@@ -104,6 +108,7 @@ namespace LocalRepoWiki.Custom
             Cursor.visible = true;
             InputManager.instance.DisableAiming(0.1f);
             InputManager.instance.DisableMovement(0.1f);
+            InputManager.instance.DisableControlsSpecific(0.1f, new List<InputKey> { InputKey.Menu, InputKey.UIClick, InputKey.UINavigate, InputKey.UITabLeft, InputKey.UITabRight });
         }
 
         public static WikiPage SwitchPage(GameObject newPage)
@@ -116,6 +121,11 @@ namespace LocalRepoWiki.Custom
 
             instance.currentPage = Instantiate(newPage, instance.transform).GetComponent<WikiPage>();
             return instance.currentPage;
+        }
+
+        public static bool IsOpen()
+        {
+            return instance != null && instance.currentPage != null;
         }
 
     }

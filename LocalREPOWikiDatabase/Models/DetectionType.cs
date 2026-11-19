@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("DetectionType")]
     [Index("type", IsUnique = true)]
-    public class DetectionType
+    internal class DetectionType
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("Valuable")]
     [Index("name", IsUnique = true)]
-    public class Valuable
+    internal class Valuable
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

@@ -6,20 +6,15 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("Explosive")]
     [Index("shop_item_id", IsUnique = true)]
-    public class Explosive
+    internal class Explosive
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
 
-        public int shop_item_id { get; set; }
-        [ForeignKey("shop_item_id")]
-        public ShopItem shop_item { get; set; }
+        public ItemMonsterDamage monster_damage { get; set; }
 
         public int? player_damage { get; set; }
-        public int? monster_damage_id { get; set; }
-        [ForeignKey("monster_damage_id")]
-        public ItemMonsterDamage monster_damage { get; set; }
 
         public int? range { get; set; }
 

@@ -7,7 +7,7 @@ namespace LocalREPOWikiDatabase.Models
     [Table("MonsterDetectionType")]
 
     [Index("detection_id", "monster_id", IsUnique = true)]
-    public class MonsterDetectionType
+    internal class MonsterDetectionType
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

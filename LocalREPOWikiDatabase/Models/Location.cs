@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("Location")]
     [Index("name", IsUnique = true)]
-    public class Location
+    internal class Location
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

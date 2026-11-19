@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("OrbValue")]
     [Index("type", IsUnique = true)]
-    public class OrbValue
+    internal class OrbValue
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

@@ -35,7 +35,12 @@ namespace LocalRepoWiki.UI
             else DestroyImmediate(this.gameObject);
         }
 
-        public WikiPage GoBack()
+        public void GoBack()
+        {
+            UiManager.instance.GoBack();
+        }
+
+        internal WikiPage GoPrevious()
         {
             return previousPage;
         }

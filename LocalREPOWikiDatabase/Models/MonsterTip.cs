@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace LocalREPOWikiDatabase.Models
 {
     [Table("MonsterTip")]
-    public class MonsterTip
+    internal class MonsterTip
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

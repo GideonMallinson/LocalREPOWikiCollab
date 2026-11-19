@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalREPOWikiAPI", "LocalRE
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalREPOWikiDatabase", "LocalREPOWikiDatabase\LocalREPOWikiDatabase.csproj", "{0D5B5A8B-3BC8-9250-DC3A-4F924DCC8C30}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalREPOWikiMod", "LocalREPOWikiMod\LocalREPOWikiMod.csproj", "{2317C45D-9D42-4C50-AEED-5F05C5BF5865}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocalREPOWikiFramework", "LocalREPOWikiMod\LocalREPOWikiFramework.csproj", "{2317C45D-9D42-4C50-AEED-5F05C5BF5865}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

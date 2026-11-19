@@ -6,7 +6,7 @@ namespace LocalREPOWikiDatabase.Models
 {
     [Table("Weapon")]
     [Index("shop_item_id", IsUnique = true)]
-    public class Weapon
+    internal class Weapon
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
