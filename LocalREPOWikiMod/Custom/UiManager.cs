@@ -21,10 +21,26 @@ namespace LocalRepoWiki.Custom
         private KeyboardShortcut closeShortcut = new KeyboardShortcut(KeyCode.Escape);
         private KeyboardShortcut openShortcut = new KeyboardShortcut(KeyCode.F3);
 
-        private GameObject mainPage;
+        [SerializeField] private GameObject mainPage;
 
         private WikiPage currentPage;
         private GameObject canvas;
+
+        private void Awake()
+        {
+            if (!Application.isEditor)
+                return;
+
+            Plugin.LogInfo("Creating UiManager");
+
+            instance = this;
+            instance.canvas = this.gameObject;
+
+            DontDestroyOnLoad(instance.gameObject);
+
+            instance.currentPage = null;
+        }
+
         /*
          * Initialize the UiManager and create the instance
          */
@@ -50,7 +66,7 @@ namespace LocalRepoWiki.Custom
          */
         private void LateUpdate()
         {
-            if (!AssetHelper.loaded)
+            if (!AssetHelper.loaded && !Application.isEditor)
                 return;
 
             if (currentPage != null)
@@ -103,9 +119,14 @@ namespace LocalRepoWiki.Custom
 
         private static void HoldMenu()
         {
-            CursorManager.instance.Unlock(0.1f);
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+
+            if (Application.isEditor)
+                return;
+
+            CursorManager.instance.Unlock(0.1f);
             InputManager.instance.DisableAiming(0.1f);
             InputManager.instance.DisableMovement(0.1f);
             InputManager.instance.DisableControlsSpecific(0.1f, new List<InputKey> { InputKey.Menu, InputKey.UIClick, InputKey.UINavigate, InputKey.UITabLeft, InputKey.UITabRight });
@@ -113,6 +134,8 @@ namespace LocalRepoWiki.Custom
 
         public static WikiPage SwitchPage(GameObject newPage)
         {
+            Debug.Log("Switching page");
+
             if (instance == null)
                 return null;
 

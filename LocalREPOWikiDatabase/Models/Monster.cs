@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -23,9 +24,9 @@ namespace LocalREPOWikiDatabase.Models
         public string? behavior { get; set; }
         public int? health { get; set; }
 
-        public List<MonsterTip> tips { get; } = new();
-        public List<MonsterDetectionType> detections { get; } = new();
-        public List<MonsterDamage> damages { get; } = new();
+        public List<MonsterTip> tips { get; } = new List<MonsterTip>();
+        public List<MonsterDetectionType> detections { get; } = new List<MonsterDetectionType>();
+        public List<MonsterDamage> damages { get; } = new List<MonsterDamage>();
 
         [ForeignKey("orb_value_id")]
         public OrbValue orb_value { get; set; }

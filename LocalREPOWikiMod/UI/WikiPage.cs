@@ -22,6 +22,7 @@ namespace LocalRepoWiki.UI
 
         public void SwitchPage(GameObject newPage)
         {
+            Debug.Log("BUTTON PRESSED");
             SwitchPage(newPage, true);
         }
 

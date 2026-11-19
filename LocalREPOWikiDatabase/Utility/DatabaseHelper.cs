@@ -1,6 +1,8 @@
 ﻿using LocalREPOWikiDatabase.Models;
 using LocalREPOWikiDatabase.Data;
 using LocalREPOWikiDatabase.Views;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace LocalREPOWikiDatabase.Utility
 {
@@ -239,9 +241,7 @@ namespace LocalREPOWikiDatabase.Utility
                 new ValuableView {
                     image = "uranium_plate.png",
                     name = "Uranium Plate",
-                    description = """
-                    While holding it, player's screen slowly gains a light-green vignette and the plate starts making Geiger counter sounds. When broken it releases toxic fumes which linger for about 6 seconds, dealing 5 damage to players and 10 damage to monsters on an interval of about 0.73 seconds. 
-                    """,
+                    description = "While holding it, player's screen slowly gains a light-green vignette and the plate starts making Geiger counter sounds. When broken it releases toxic fumes which linger for about 6 seconds, dealing 5 damage to players and 10 damage to monsters on an interval of about 0.73 seconds.",
                     size = "Small",
                     durability_type = "Weak",
                     value_type = "Medium",
@@ -257,9 +257,7 @@ namespace LocalREPOWikiDatabase.Utility
                 new ValuableView {
                     image = "gumball_machine.png",
                     name = "Gumball Machine",
-                    description = """
-                    The Gumball Machine will create a hypno-esque effect when held by a semibot's grabber, this will force the holder and all nearby players to look at the Gumball Machine with the before mentioned spiral effect. 
-                    """,
+                    description = "The Gumball Machine will create a hypno-esque effect when held by a semibot's grabber, this will force the holder and all nearby players to look at the Gumball Machine with the before mentioned spiral effect. ",
                     size = "Medium",
                     durability_type = "Default",
                     value_type = "High",
@@ -295,15 +293,7 @@ namespace LocalREPOWikiDatabase.Utility
                     crouched_attack = true,
                     min_orb_value = 0,
                     max_orb_value = 0,
-                    behavior = """
-                    The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\n
-                    If a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\n
-                    Once the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\n
-                    If a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\n
-                    When a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\n
-                    In the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\n
-                    If a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.
-                    """,
+                    behavior = "The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\nIf a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\nOnce the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\nIf a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\nWhen a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\nIn the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\nIf a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.",
                     tips = new List<string> {
                         "Players can avoid collateral damage by distancing themselves from your teammates and valuables if a group of Bangers is giving chase.",
                         "Bangers have three fuse sounds: a weak fuse (~10 seconds), a strong fuse (~4 seconds) and a final warning where they yell shortly before exploding.",
@@ -328,11 +318,7 @@ namespace LocalREPOWikiDatabase.Utility
                     crouched_attack = true,
                     min_orb_value = 5500,
                     max_orb_value = 7500,
-                    behavior = """
-                    The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\n
-                    If the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\n
-                    Occasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes. 
-                    """,
+                    behavior = "The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\nIf the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\nOccasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes.",
                     tips = new List<string> {
                         "The Robe moves slower than a player's walking speed while stalking. As long as the targeted player continually moves and does not look at it, the Robe won't be able to catch them.",
                         "If players hear the Robe screaming from afar knowing that there are no other players around the location, or if they're playing alone, then it usually means that the Robe is stuck on something that's blocking its way, which could be a big valuable, or even the C.A.R.T. itself. Players should try to leave the C.A.R.T. in a place where the Robe doesn't go to usually.",
@@ -341,7 +327,7 @@ namespace LocalREPOWikiDatabase.Utility
                 },
                 new MonsterView {
                     image = "banger.png",
-                    name = "Banger",
+                    name = "Banger 2",
                     level = 2,
                     health = 20,
                     damages = new List<MonsterDamageView> {
@@ -355,15 +341,7 @@ namespace LocalREPOWikiDatabase.Utility
                     crouched_attack = true,
                     min_orb_value = 0,
                     max_orb_value = 0,
-                    behavior = """
-                    The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\n
-                    If a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\n
-                    Once the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\n
-                    If a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\n
-                    When a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\n
-                    In the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\n
-                    If a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.
-                    """,
+                    behavior = "The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\nIf a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\nOnce the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\nIf a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\nWhen a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\nIn the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\nIf a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.",
                     tips = new List<string> {
                         "Players can avoid collateral damage by distancing themselves from your teammates and valuables if a group of Bangers is giving chase.",
                         "Bangers have three fuse sounds: a weak fuse (~10 seconds), a strong fuse (~4 seconds) and a final warning where they yell shortly before exploding.",
@@ -374,7 +352,7 @@ namespace LocalREPOWikiDatabase.Utility
                 },
                 new MonsterView {
                     image = "robe.png",
-                    name = "Robe",
+                    name = "Robe 2",
                     level = 3,
                     health = 250,
                     damages = new List<MonsterDamageView> {
@@ -388,11 +366,7 @@ namespace LocalREPOWikiDatabase.Utility
                     crouched_attack = true,
                     min_orb_value = 5500,
                     max_orb_value = 7500,
-                    behavior = """
-                    The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\n
-                    If the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\n
-                    Occasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes. 
-                    """,
+                    behavior = "The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\nIf the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\nOccasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes.",
                     tips = new List<string> {
                         "The Robe moves slower than a player's walking speed while stalking. As long as the targeted player continually moves and does not look at it, the Robe won't be able to catch them.",
                         "If players hear the Robe screaming from afar knowing that there are no other players around the location, or if they're playing alone, then it usually means that the Robe is stuck on something that's blocking its way, which could be a big valuable, or even the C.A.R.T. itself. Players should try to leave the C.A.R.T. in a place where the Robe doesn't go to usually.",

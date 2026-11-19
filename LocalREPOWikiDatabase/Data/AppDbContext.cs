@@ -2,10 +2,11 @@
 using LocalREPOWikiDatabase.Models;
 using System.Configuration;
 using System.Collections.Specialized;
+using System;
 
 namespace LocalREPOWikiDatabase.Data
 {
-    private class AppDbContext : DbContext
+    internal class AppDbContext : DbContext
     {
 
         public string DbPath { get; }

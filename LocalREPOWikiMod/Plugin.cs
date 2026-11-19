@@ -26,6 +26,11 @@ namespace LocalRepoWiki
         {
             instance = this;
 
+            if (Application.isEditor)
+            {
+                return;
+            }
+
             // instantiate Harmony
             harmony = new Harmony("com.octeam.localrepowiki");
 
@@ -35,6 +40,7 @@ namespace LocalRepoWiki
             // announce success and next step
             LogInfo("Loaded successfully! Loading patches. . .");
 
+            
             // apply all patches
             harmony.PatchAll();
             LogInfo("Patches loaded");
@@ -49,13 +55,13 @@ namespace LocalRepoWiki
 
         public static void LogInfo(string msg)
         {
-            if (ConfigHelper.EnableDebug())
+            if (!Application.isEditor && ConfigHelper.EnableDebug())
                 instance.Logger.LogInfo($"Local REPO Wiki: {msg}");
         }
 
         public static void LogError(string msg)
         {
-            if (ConfigHelper.EnableDebug())
+            if (!Application.isEditor && ConfigHelper.EnableDebug())
                 instance.Logger.LogError($"Local REPO Wiki: {msg}");
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace LocalREPOWikiDatabase.Views
+﻿using System.Collections.Generic;
+
+namespace LocalREPOWikiDatabase.Views
 {
     public class MonsterView
     {
