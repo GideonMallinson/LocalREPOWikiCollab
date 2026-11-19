@@ -1,0 +1,122 @@
+﻿/*
+ * UiManager.cs
+ * 
+ * Manages UI state, opening, and current screen
+ */
+
+using BepInEx.Configuration;
+using LocalRepoWiki.UI;
+using LocalRepoWiki.Utilities;
+using System.Collections;
+using UnityEngine;
+
+namespace LocalRepoWiki.Custom
+{
+    public class UiManager : MonoBehaviour
+    {
+
+        public static UiManager instance;
+
+        private KeyboardShortcut closeShortcut = new KeyboardShortcut(KeyCode.Escape);
+        private KeyboardShortcut openShortcut = new KeyboardShortcut(KeyCode.F3);
+
+        private GameObject mainPage;
+
+        private WikiPage currentPage;
+        private GameObject canvas;
+        /*
+         * Initialize the UiManager and create the instance
+         */
+        public static IEnumerator Initialize()
+        {
+            yield return new WaitUntil(() => AssetHelper.loaded);
+
+            Plugin.LogInfo("Creating UiManager");
+
+            GameObject tempCanvas = Instantiate(AssetHelper.GetPrefab("MainCanvas"));
+            instance = tempCanvas.GetComponent<UiManager>();
+            instance.canvas = tempCanvas;
+
+            instance.mainPage = AssetHelper.GetPrefab("MainPage");
+
+            DontDestroyOnLoad(instance.gameObject);
+
+            instance.currentPage = null;
+        }
+
+        /*
+         * Handle opening and closing logic
+         */
+        private void Update()
+        {
+            if (!AssetHelper.loaded)
+                return;
+
+            if (currentPage != null)
+            {
+                currentPage.enabled = true;
+                HoldMenu();
+            }
+
+            if (openShortcut.IsDown())
+            {
+                if (currentPage == null)
+                {
+                    Open();
+                }
+                else
+                {
+                    GoBack();
+                }
+            } else if (closeShortcut.IsDown())
+            {
+                if (currentPage != null)
+                {
+                    GoBack();
+                }
+            }
+        }
+
+        /*
+         * Open the main wiki page
+         */
+        private void Open()
+        {
+            Plugin.LogInfo("Opening menu!");
+            SwitchPage(mainPage);
+        }
+
+        /*
+         * Revert to the previous wiki page
+         */
+        private void GoBack()
+        {
+            Plugin.LogInfo("Going back!");
+            WikiPage previousPage = currentPage.GoBack();
+            Destroy(currentPage.gameObject);
+            currentPage = previousPage;
+        }
+
+        private static void HoldMenu()
+        {
+            CursorManager.instance.Unlock(0.1f);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            InputManager.instance.DisableAiming(0.1f);
+            InputManager.instance.DisableMovement(0.1f);
+        }
+
+        public static WikiPage SwitchPage(GameObject newPage)
+        {
+            if (instance == null)
+                return null;
+
+            if (instance.currentPage != null)
+                instance.currentPage.enabled = false;
+
+            instance.currentPage = Instantiate(newPage, instance.transform).GetComponent<WikiPage>();
+            return instance.currentPage;
+        }
+
+    }
+}
