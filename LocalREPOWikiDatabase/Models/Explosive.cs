@@ -5,13 +5,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace LocalREPOWikiDatabase.Models
 {
     [Table("Explosive")]
-    [Index("shop_item_id", IsUnique = true)]
     internal class Explosive
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
 
+        public int? monster_damage_id { get; set; }
+        [ForeignKey("monster_damage_id")]
         public ItemMonsterDamage monster_damage { get; set; }
 
         public int? player_damage { get; set; }

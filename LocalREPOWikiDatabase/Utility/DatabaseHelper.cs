@@ -191,7 +191,7 @@ namespace LocalREPOWikiDatabase.Utility
                 new ShopItemView {
                     image = "valuable_tracker.png",
                     name = "Valuable Tracker",
-                    type = "Trackers",
+                    type = "Tracker",
                     description = "When it is activated, it will track and point at the closest non-discovered Valuable. There has a small screen on the front of it that will display a number in yellow. This number correlates with how much distance there is between the tracker and a valuable, and is displayed in units (The measurement system R.E.P.O. mainly uses). If there is only 2 yellow lines on the screen, that means there is no valuables around the area. Keep in mind that even if unable to find new valuables, the tracker will still drain its battery life if not turned off and/or placed in one's inventory.",
                     effect = "A detector which tracks valuables and points towards the nearest one while turned on.",
                     min_cost = 5000,

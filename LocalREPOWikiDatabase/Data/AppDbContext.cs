@@ -3,6 +3,7 @@ using LocalREPOWikiDatabase.Models;
 using System.Configuration;
 using System.Collections.Specialized;
 using System;
+using System.IO;
 
 namespace LocalREPOWikiDatabase.Data
 {
@@ -16,6 +17,11 @@ namespace LocalREPOWikiDatabase.Data
             var folder = Environment.SpecialFolder.LocalApplicationData;
             var path = Environment.GetFolderPath(folder);
             DbPath = System.IO.Path.Join(path, ConfigurationManager.AppSettings.Get("DB_File"));
+        }
+
+        public AppDbContext(string dPath)
+        {
+            DbPath = dPath;
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)

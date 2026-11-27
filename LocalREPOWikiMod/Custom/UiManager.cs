@@ -119,14 +119,12 @@ namespace LocalRepoWiki.Custom
 
         private static void HoldMenu()
         {
-
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-
             if (Application.isEditor)
                 return;
 
             CursorManager.instance.Unlock(0.1f);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             InputManager.instance.DisableAiming(0.1f);
             InputManager.instance.DisableMovement(0.1f);
             InputManager.instance.DisableControlsSpecific(0.1f, new List<InputKey> { InputKey.Menu, InputKey.UIClick, InputKey.UINavigate, InputKey.UITabLeft, InputKey.UITabRight });
