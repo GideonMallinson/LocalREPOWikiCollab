@@ -15,5 +15,9 @@
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     
   </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;C:\Users\gideo\Desktop\School\Databases\Final Project\LocalRepoWikiUnity\Assets\Mods\LocalREPOWiki\Libraries&quot;&#xD;&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;C:\Users\gideo\AppData\Roaming\r2modmanPlus-local\REPO\profiles\Databases\BepInEx\plugins&quot;&#xD;&#xA;" />
+  </Target>
 	
 </Project>
