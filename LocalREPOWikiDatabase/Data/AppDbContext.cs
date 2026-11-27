@@ -25,7 +25,7 @@ namespace LocalREPOWikiDatabase.Data
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)
-            => options.UseSqlite($"Data Source={DbPath}");
+            => options.UseSqlite($"Data Source={DbPath};Mode=ReadOnly");
 
         public DbSet<Monster> Monsters { get; set; }
         public DbSet<MonsterDetectionType> MonsterDetectionTypes { get; set; }

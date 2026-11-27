@@ -11,6 +11,10 @@ namespace LocalREPOWikiDatabase.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
 
+        public int shop_item_id { get; set; }
+        [ForeignKey("shop_item_id")]
+        public ShopItem shop_item { get; set; }
+
         public int? monster_damage_id { get; set; }
         [ForeignKey("monster_damage_id")]
         public ItemMonsterDamage monster_damage { get; set; }

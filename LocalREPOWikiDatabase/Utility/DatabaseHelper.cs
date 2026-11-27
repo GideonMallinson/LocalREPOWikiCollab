@@ -3,6 +3,9 @@ using LocalREPOWikiDatabase.Data;
 using LocalREPOWikiDatabase.Views;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Reflection;
+using Microsoft.EntityFrameworkCore;
 
 namespace LocalREPOWikiDatabase.Utility
 {
@@ -13,7 +16,8 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static void Initialize()
         {
-            db = new AppDbContext("wiki.db");
+            string dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            db = new AppDbContext(Path.Combine(dir, "wiki.db"));
         }
 
         public static List<LocationView> GetLocations()
@@ -65,157 +69,63 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static List<ShopItemView> GetShopItems()
         {
-            return new List<ShopItemView> {
-                new ShopItemView {
-                    image = "strength_upgrade.png",
-                    name = "Strength Upgrade",
-                    type = "Upgrade",
-                    description = "The Strength Upgrade increases the strength of the Semibot's grabber by 20%. This makes the task of carrying, moving, and throwing Valuables much easier and can allow them to pick up Monsters with certain strength amounts.",
-                    effect = "Increases the strength of a grabber by [20%].",
-                    min_cost = 5000,
-                    max_cost = 8000,
-                    max_in_shop = 2
-                },
-                new ShopItemView {
-                    image = "stamina_upgrade.png",
-                    name = "Stamina Upgrade",
-                    type = "Upgrade",
-                    description = "The Stamina Upgrade will increase the Semibot's stamina by 10 points. This will allow them to run for longer periods of time without exhausting their stamina.",
-                    effect = "Increases the strength of a grabber by [20%].",
-                    min_cost = 2000,
-                    max_cost = 2000,
-                    max_in_shop = 4
-                },
-                new ShopItemView {
-                    image = "small_health_pack.png",
-                    name = "Small Health Pack",
-                    type = "Health Pack",
-                    description = "The Health Packs are useful items which can be used to recover health.",
-                    effect = "Adds 25 HP when used.",
-                    min_cost = 3000,
-                    max_cost = 6000,
-                    max_in_shop = 3
-                },
-                new WeaponView {
-                    image = "baseball_bat.png",
-                    name = "Baseball Bat",
-                    type = "Melee Weapon",
-                    description = "The Baseball Bat is mainly used to attack Monsters. Its initial hit deals 20 damage and can stun any monster. It also causes a large amount of knockback which results in 25-50 physics damage per impact. It is advisable to attack in an area with the most surfaces available for an enemy to impact off of to allow for more damage dealt or on a room with a large pit that the enemy could falls into.",
-                    effect = "Causes a brief stun and a heavy knockback.",
-                    min_cost = 38000,
-                    max_cost = 48000,
-                    max_in_shop = 1,
-                    durability = 8,
-                    player_damage = -1, // -1 means unknown
-                    monster_damage = 20
-                },
-                new WeaponView {
-                    image = "inflatable_hammer.png",
-                    name = "Inflatable Hammer",
-                    type = "Melee Weapon",
-                    description = "The Inflatable Hammer can be used to fight all Monsters, damage Valuables, and hurt your fellow Semibots with rather lackluster power but a secret ability. It deals 5 damage each hit with no stun or knockback at all, but every hit rolls a 1 in 19 chance to create an explosion at the head of the hammer. This explosion has great knockback and deal 250 damage. This weapon isn't great with such a low chance to actually do anything and it is mostly considered a joke weapon, however, if you have multiple people, it could be useful for someone not being focused on.",
-                    effect = "5.26%~ chance to explode",
-                    min_cost = 8000,
-                    max_cost = 12000,
-                    max_in_shop = 1,
-                    durability = 34,
-                    player_damage = 250,
-                    monster_damage = 250
-                },
-                new WeaponView {
-                    image = "gun.png",
-                    name = "Gun",
-                    type = "Ranged Weapon",
-                    description = "The Gun is a ranged weapon which can be purchased from the Service Station. When shot, it will release an instant shot that deals medium damage with a fast cooldown.",
-                    effect = "Damage",
-                    min_cost = 18000,
-                    max_cost = 20000,
-                    max_in_shop = 1,
-                    durability = 15,
-                    player_damage = 100,
-                    monster_damage = 80
-                },
-                new WeaponView {
-                    image = "photon_blaster.png",
-                    name = "Photon Blaster",
-                    type = "Ranged Weapon",
-                    description = "The Photon Blaster is a purchasable item from the Service Station. It is a ranged high tech gun that can fire a beam which deals damage in ticks, totalling 6 ticks and 270 damage.",
-                    effect = "Beam",
-                    min_cost = 39000,
-                    max_cost = 48000,
-                    max_in_shop = 1,
-                    durability = 5,
-                    player_damage = 100,
-                    monster_damage = 270
-                },
-                new ExplosiveView {
-                    image = "grenade.png",
-                    name = "Grenade",
-                    type = "Explosive",
-                    description = "Upon activating the grenade, it will make a clicking noise for a few seconds before exploding. If an enemy is hit by the blast, it will either kill or stun the enemy. They will always cost $3k, no matter which level you are on. A maximum of 3 grenades can be in the shop at the same time.",
-                    effect = "Creates an explosion that damages players and monsters.",
-                    min_cost = 3000,
-                    max_cost = 3000,
-                    max_in_shop = 3,
-                    player_damage = 75,
-                    monster_damages = new ItemMonsterDamageView { min_damage = 160, max_damage = 160 },
-                    range = 10
-                },
-                new ExplosiveView {
-                    image = "rubber_duck.png",
-                    name = "Rubber Duck",
-                    type = "Explosive",
-                    description = "When the Rubber Duck is thrown, it will bounce off of the floor, ceiling, and walls. Each time it comes in contact with something, it will have a 10% chance to explode. The explosion can deal 250 damage to enemies within a 10 unit radius.",
-                    effect = "Has a chance to explode and deal damage to enemies.",
-                    min_cost = 16000,
-                    max_cost = 20000,
-                    max_in_shop = 1,
-                    player_damage = 0,
-                    monster_damages = new ItemMonsterDamageView { min_damage = 50, max_damage = 250 },
-                    range = 10
-                },
-                new DroneView {
-                    image = "recharge_drone.png",
-                    name = "Recharge Drone",
-                    type = "Drone",
-                    description = "When attached to a shop item, the Recharge Drone will recharge the shop item at the expense of the drone. Once the drone's battery is fully depleted, it will not be usable until it is recharged at the Truck. the drone itself has enough energy to fully charge one item.",
-                    effect = "Can recharge a shop item when attached to one.",
-                    min_cost = 15000,
-                    max_cost = 18000,
-                    max_in_shop = 1,
-                    durability = 12
-                },
-                new ShopItemView {
-                    image = "pocket_cart.png",
-                    name = "Pocket C.A.R.T.",
-                    type = "C.A.R.T.",
-                    description = "A Pocket C.A.R.T. is a smaller version of the C.A.R.T, and is used to carry around items in R.E.P.O. It is specifically meant for a single person to use, allowing that player to wander off on their own.",
-                    effect = "A smaller version of the C.A.R.T. which can be stored in the player's inventory.",
-                    min_cost = 15000,
-                    max_cost = 18000,
-                    max_in_shop = 1
-                },
-                new ShopItemView {
-                    image = "valuable_tracker.png",
-                    name = "Valuable Tracker",
-                    type = "Tracker",
-                    description = "When it is activated, it will track and point at the closest non-discovered Valuable. There has a small screen on the front of it that will display a number in yellow. This number correlates with how much distance there is between the tracker and a valuable, and is displayed in units (The measurement system R.E.P.O. mainly uses). If there is only 2 yellow lines on the screen, that means there is no valuables around the area. Keep in mind that even if unable to find new valuables, the tracker will still drain its battery life if not turned off and/or placed in one's inventory.",
-                    effect = "A detector which tracks valuables and points towards the nearest one while turned on.",
-                    min_cost = 5000,
-                    max_cost = 8000,
-                    max_in_shop = 1
-                },
-                new ShopItemView {
-                    image = "energy_crystal.png",
-                    name = "Energy Crystal",
-                    type = "Other",
-                    description = "Energy Crystals, also known as just Crystals, are objects used for recharging other shop items. Each Energy Crystal recharges 4 Bars in the Truck and can recharge 1 item to full no matter how many or little charges said item has.",
-                    effect = "Recharges reusable items (e.g. weapons, utility, etc).",
-                    min_cost = 5000,
-                    max_cost = 13000,
-                    max_in_shop = 5
+            List<ShopItemView> shopItems = new List<ShopItemView>();
+
+            Dictionary<int, Drone> dbDrones = db.Drones.ToDictionary(d => d.shop_item_id);
+            Dictionary<int, Weapon> dbWeapons = db.Weapons.Include(w => w.monster_damage).ToDictionary(d => d.shop_item_id);
+            Dictionary<int, Explosive> dbExplosives = db.Explosives.Include(e => e.monster_damage).ToDictionary(d => d.shop_item_id);
+
+            foreach (ShopItem dbShopItem in db.ShopItems.OrderBy(i => i.name).ToList())
+            {
+
+                ShopItemView shopItem;
+
+                if (dbDrones.TryGetValue(dbShopItem.id, out Drone dbDrone))
+                {
+                    DroneView trueItem = new DroneView();
+
+                    trueItem.durability = dbDrone.durability ?? -1;
+
+                    shopItem = trueItem;
+                } else if (dbWeapons.TryGetValue(dbShopItem.id, out Weapon dbWeapon))
+                {
+                    WeaponView trueItem = new WeaponView();
+
+                    trueItem.durability = dbWeapon.durability ?? -1;
+                    trueItem.player_damage = dbWeapon.player_damage ?? -1;
+                    trueItem.monster_damage = dbWeapon.monster_damage?.max_damage ?? -1;
+
+                    shopItem = trueItem;
+                } else if (dbExplosives.TryGetValue(dbShopItem.id, out Explosive dbExplosive))
+                {
+                    ExplosiveView trueItem = new ExplosiveView();
+                    trueItem.player_damage = dbExplosive.player_damage ?? -1;
+                    trueItem.monster_damages = new ItemMonsterDamageView
+                    {
+                        min_damage = dbExplosive.monster_damage?.min_damage ?? -1,
+                        max_damage = dbExplosive.monster_damage?.max_damage ?? -1
+                    };
+                    trueItem.range = dbExplosive.range ?? -1;
+
+                    shopItem = trueItem;
+                } else
+                {
+                    shopItem = new ShopItemView();
                 }
-            };
+
+                shopItem.name = dbShopItem.name;
+                shopItem.image = dbShopItem.image ?? "";
+                shopItem.type = dbShopItem.type;
+                shopItem.description = dbShopItem.description ?? "";
+                shopItem.effect = dbShopItem.effect ?? "";
+                shopItem.min_cost = dbShopItem.min_cost ?? -1;
+                shopItem.max_cost = dbShopItem.max_cost ?? -1;
+                shopItem.max_in_shop = dbShopItem.max_in_shop ?? -1;
+
+                shopItems.Add(shopItem);
+            }
+
+            return shopItems;
         }
 
         public static List<ValuableView> GetValuables(string location)
@@ -282,16 +192,23 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static List<MonsterView> GetMonsters()
         {
-            List<Monster> dbMonsters = db.Monsters.OrderBy(m => m.name).ToList();
+            List<Monster> dbMonsters = db.Monsters
+                .Include(m => m.damages)
+                .Include(m => m.detections)
+                    .ThenInclude(d => d.detection)
+                .Include(m => m.orb_value)
+                .Include(m => m.tips)
+                .OrderBy(m => m.name).ToList();
+
             List<MonsterView> monsters = new List<MonsterView>();
 
             foreach (Monster dbMonster in dbMonsters)
             {
                 MonsterView monster = new MonsterView();
-                monster.image = dbMonster.image;
+                monster.image = dbMonster.image ?? "";
                 monster.name = dbMonster.name;
-                monster.level = (int)dbMonster.level;
-                monster.health = (int)dbMonster.health;
+                monster.level = dbMonster.level ?? -1;
+                monster.health = dbMonster.health ?? -1;
 
                 monster.damages = new List<MonsterDamageView>();
                 foreach (MonsterDamage damage in dbMonster.damages)
@@ -299,7 +216,7 @@ namespace LocalREPOWikiDatabase.Utility
                     monster.damages.Add(new MonsterDamageView
                     {
                         type = damage.type,
-                        amount = (int)damage.amount
+                        amount = damage.amount ?? -1
                     });
                 }
 
@@ -309,13 +226,13 @@ namespace LocalREPOWikiDatabase.Utility
                     monster.detection_types.Add(detection.detection.type);
                 }
 
-                monster.strength_breakpoint = (int)dbMonster.strength_breakpoint;
-                monster.mass = (double)dbMonster.mass;
-                monster.ability = dbMonster.ability;
-                monster.crouched_attack = (bool)dbMonster.crouched_attack;
-                monster.min_orb_value = (int)dbMonster.orb_value.min_value;
-                monster.max_orb_value = (int)dbMonster.orb_value.max_value;
-                monster.behavior = dbMonster.behavior;
+                monster.strength_breakpoint = dbMonster.strength_breakpoint ?? -1;
+                monster.mass = dbMonster.mass ?? -1;
+                monster.ability = dbMonster.ability ?? "";
+                monster.crouched_attack = dbMonster.crouched_attack ?? false;
+                monster.min_orb_value = dbMonster.orb_value?.min_value ?? -1;
+                monster.max_orb_value = dbMonster.orb_value?.max_value ?? -1;
+                monster.behavior = dbMonster.behavior ?? "";
 
                 monster.tips = new List<string>();
                 foreach (MonsterTip tip in dbMonster.tips)
