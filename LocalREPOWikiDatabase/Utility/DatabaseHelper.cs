@@ -9,6 +9,13 @@ namespace LocalREPOWikiDatabase.Utility
     public static class DatabaseHelper
     {
 
+        private static AppDbContext db;
+
+        public static void Initialize()
+        {
+            db = new AppDbContext("wiki.db");
+        }
+
         public static List<LocationView> GetLocations()
         {
             return new List<LocationView>
@@ -275,105 +282,51 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static List<MonsterView> GetMonsters()
         {
-            return new List<MonsterView>
+            List<Monster> dbMonsters = db.Monsters.OrderBy(m => m.name).ToList();
+            List<MonsterView> monsters = new List<MonsterView>();
+
+            foreach (Monster dbMonster in dbMonsters)
             {
-                new MonsterView {
-                    image = "banger.png",
-                    name = "Banger",
-                    level = 2,
-                    health = 20,
-                    damages = new List<MonsterDamageView> {
-                        new MonsterDamageView { type = "Explosion (Attack)", amount = 30 },
-                        new MonsterDamageView { type = "Explosion (Death)", amount = 15 }
-                    },
-                    detection_types = new List<string> { "Line of Sight", "Proximity", "Touch" },
-                    strength_breakpoint = 0,
-                    mass = 1.5,
-                    ability = "Ignites its fuse after spotting a player, exploding after some time.",
-                    crouched_attack = true,
-                    min_orb_value = 0,
-                    max_orb_value = 0,
-                    behavior = "The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\nIf a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\nOnce the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\nIf a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\nWhen a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\nIn the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\nIf a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.",
-                    tips = new List<string> {
-                        "Players can avoid collateral damage by distancing themselves from your teammates and valuables if a group of Bangers is giving chase.",
-                        "Bangers have three fuse sounds: a weak fuse (~10 seconds), a strong fuse (~4 seconds) and a final warning where they yell shortly before exploding.",
-                        "If a Banger loses the player while its fuse is ignited, it will stay ignited even when roaming around and being idle, sometimes it may even get close to another monster or Banger and accidentally explode them.",
-                        "Slamming an ignited Banger twice and then throwing it is a simple way to get rid of it, or even use it as a small grenade.",
-                        "Going up a staircase will significantly slow down a Banger as it has to jump up each individual step. If a player is high enough, they won't be able to follow them in time, and will just explode on the steps."
-                    }
-                },
-                new MonsterView {
-                    image = "robe.png",
-                    name = "Robe",
-                    level = 3,
-                    health = 250,
-                    damages = new List<MonsterDamageView> {
-                        new MonsterDamageView { type = "Normal", amount = 100 },
-                        new MonsterDamageView { type = "Crouched", amount = 50 }
-                    },
-                    detection_types = new List<string> { "Line of Sight", "Proximity", "Touch" },
-                    strength_breakpoint = 13,
-                    mass = 9.0,
-                    ability = "Slowly and silently stalks players.\nIncreases speed if stared at.",
-                    crouched_attack = true,
-                    min_orb_value = 5500,
-                    max_orb_value = 7500,
-                    behavior = "The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\nIf the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\nOccasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes.",
-                    tips = new List<string> {
-                        "The Robe moves slower than a player's walking speed while stalking. As long as the targeted player continually moves and does not look at it, the Robe won't be able to catch them.",
-                        "If players hear the Robe screaming from afar knowing that there are no other players around the location, or if they're playing alone, then it usually means that the Robe is stuck on something that's blocking its way, which could be a big valuable, or even the C.A.R.T. itself. Players should try to leave the C.A.R.T. in a place where the Robe doesn't go to usually.",
-                        "The Robe is mostly silent unless if being looked at, attacking something, or making its cry. If players know a Robe is present, they should be very aware of their surroundings to ensure it does not sneak up on them. This is best done by checking to the sides and back, and then running if seeing the Robe, as there's a good chance it sees them too."
-                    }
-                },
-                new MonsterView {
-                    image = "banger.png",
-                    name = "Banger 2",
-                    level = 2,
-                    health = 20,
-                    damages = new List<MonsterDamageView> {
-                        new MonsterDamageView { type = "Explosion (Attack)", amount = 30 },
-                        new MonsterDamageView { type = "Explosion (Death)", amount = 15 }
-                    },
-                    detection_types = new List<string> { "Line of Sight", "Proximity", "Touch" },
-                    strength_breakpoint = 0,
-                    mass = 1.5,
-                    ability = "Ignites its fuse after spotting a player, exploding after some time.",
-                    crouched_attack = true,
-                    min_orb_value = 0,
-                    max_orb_value = 0,
-                    behavior = "The Banger’s spawn in groups of three (six if replacing a level 3 Monster on levels 1-3) and they will roam around aimlessly, but usually together.\nIf a Banger is alerted by a semibot, its fuse ignites, and it charges at the nearest semibot before blowing up after 14-15 seconds.\nOnce the Banger's fuse is ignited, it is irreversible and an explosion is guaranteed.\nIf a semibot is caught anywhere in the blast, they will be launched away, but if too close into the blast, they also take 30 damage.\nWhen a Banger dies while its fuse is ignited, it will do a death explosion, which is smaller and weaker than its normal explosion. If its fuse wasnt ignited, the Banger will die normally with no explosion.\nIn the Bangers death explosion, it will launch away semibots caught in the blast, and also deals 15 damage to them if they were too close into the blast.\nIf a Bangers explosion accidentally hits another Banger in any way, they will also explode, doing a regular explosion.",
-                    tips = new List<string> {
-                        "Players can avoid collateral damage by distancing themselves from your teammates and valuables if a group of Bangers is giving chase.",
-                        "Bangers have three fuse sounds: a weak fuse (~10 seconds), a strong fuse (~4 seconds) and a final warning where they yell shortly before exploding.",
-                        "If a Banger loses the player while its fuse is ignited, it will stay ignited even when roaming around and being idle, sometimes it may even get close to another monster or Banger and accidentally explode them.",
-                        "Slamming an ignited Banger twice and then throwing it is a simple way to get rid of it, or even use it as a small grenade.",
-                        "Going up a staircase will significantly slow down a Banger as it has to jump up each individual step. If a player is high enough, they won't be able to follow them in time, and will just explode on the steps."
-                    }
-                },
-                new MonsterView {
-                    image = "robe.png",
-                    name = "Robe 2",
-                    level = 3,
-                    health = 250,
-                    damages = new List<MonsterDamageView> {
-                        new MonsterDamageView { type = "Normal", amount = 100 },
-                        new MonsterDamageView { type = "Crouched", amount = 50 }
-                    },
-                    detection_types = new List<string> { "Line of Sight", "Proximity", "Touch" },
-                    strength_breakpoint = 13,
-                    mass = 9.0,
-                    ability = "Slowly and silently stalks players.\nIncreases speed if stared at.",
-                    crouched_attack = true,
-                    min_orb_value = 5500,
-                    max_orb_value = 7500,
-                    behavior = "The Robe will roam around aimlessly, but once it spots a semibot, it will begin stalking them. When stalking, the Robe moves more slower than usual towards the target semibot, ignoring any others in the way. If the target looks at the Robe, it will speed up drastically, indicated by it hissing, raising its hands, and the semibot's screen darkening around the edges. If they do not have the photosensitivity setting enabled, their screen will also repeatedly flash with static. If they look away, the Robe will return back to its stalking state. If the Robe loses sight of the semibot it is stalking, it will speed up in an attempt to find them again. The Robe returns to its normal speed if they either spot the player again or give up looking for them.\nIf the Robe reaches a semibot, it will attack. This is done by clawing at them while screeching shrilly. This attack inflicts 100 damage in a short sweep in front of it which can hit multiple targets at once. Upon noticing a semibot in or entering a hiding spot, the Robe will crouch down and attempt to strike inside said hiding spot. This attack deals 50 damage, is more frequent than the normal attack, and stuns the semibot(s) it hits.\nOccasionally, while roaming, the Robe will cry like a child and raise its hands to its eyeholes.",
-                    tips = new List<string> {
-                        "The Robe moves slower than a player's walking speed while stalking. As long as the targeted player continually moves and does not look at it, the Robe won't be able to catch them.",
-                        "If players hear the Robe screaming from afar knowing that there are no other players around the location, or if they're playing alone, then it usually means that the Robe is stuck on something that's blocking its way, which could be a big valuable, or even the C.A.R.T. itself. Players should try to leave the C.A.R.T. in a place where the Robe doesn't go to usually.",
-                        "The Robe is mostly silent unless if being looked at, attacking something, or making its cry. If players know a Robe is present, they should be very aware of their surroundings to ensure it does not sneak up on them. This is best done by checking to the sides and back, and then running if seeing the Robe, as there's a good chance it sees them too."
-                    }
-                },
-            };
+                MonsterView monster = new MonsterView();
+                monster.image = dbMonster.image;
+                monster.name = dbMonster.name;
+                monster.level = (int)dbMonster.level;
+                monster.health = (int)dbMonster.health;
+
+                monster.damages = new List<MonsterDamageView>();
+                foreach (MonsterDamage damage in dbMonster.damages)
+                {
+                    monster.damages.Add(new MonsterDamageView
+                    {
+                        type = damage.type,
+                        amount = (int)damage.amount
+                    });
+                }
+
+                monster.detection_types = new List<string>();
+                foreach (MonsterDetectionType detection in dbMonster.detections)
+                {
+                    monster.detection_types.Add(detection.detection.type);
+                }
+
+                monster.strength_breakpoint = (int)dbMonster.strength_breakpoint;
+                monster.mass = (double)dbMonster.mass;
+                monster.ability = dbMonster.ability;
+                monster.crouched_attack = (bool)dbMonster.crouched_attack;
+                monster.min_orb_value = (int)dbMonster.orb_value.min_value;
+                monster.max_orb_value = (int)dbMonster.orb_value.max_value;
+                monster.behavior = dbMonster.behavior;
+
+                monster.tips = new List<string>();
+                foreach (MonsterTip tip in dbMonster.tips)
+                {
+                    monster.tips.Add(tip.tip);
+                }
+
+                monsters.Add(monster);
+            }
+
+            return monsters;
         }
     }
 }

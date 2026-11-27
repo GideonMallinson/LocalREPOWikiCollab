@@ -4,8 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
 	  <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-	  <InternalsVisibleTo Include="Wiki.Ingest" />
-	  <InternalsVisibleTo Include="Wiki.Tests" />
+	  
   </PropertyGroup>
 
   <ItemGroup>

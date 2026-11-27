@@ -7,6 +7,7 @@
 using BepInEx.Configuration;
 using LocalRepoWiki.UI;
 using LocalRepoWiki.Utilities;
+using LocalREPOWikiDatabase.Utility;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -28,6 +29,10 @@ namespace LocalRepoWiki.Custom
 
         private void Awake()
         {
+
+            Plugin.LogInfo("Initializing database");
+            DatabaseHelper.Initialize();
+
             if (!Application.isEditor)
                 return;
 
