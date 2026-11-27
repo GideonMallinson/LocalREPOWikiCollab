@@ -22,24 +22,22 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static List<LocationView> GetLocations()
         {
-            return new List<LocationView>
+            List<Location> dbLocations = db.Locations.OrderBy(l => l.name).ToList();
+
+            List<LocationView> locations = new List<LocationView>();
+
+            foreach (Location dbLocation in dbLocations)
             {
-                new LocationView {
-                    image = "headman_manor.png",
-                    name = "Headman Manor",
-                    encountering_type = "Normal Location"
-                },
-                new LocationView {
-                    image = "museum_of_human_art.png",
-                    name = "Museum of Human Art",
-                    encountering_type = "Normal Location"
-                },
-                new LocationView {
-                    image = "disposal_arena.png",
-                    name = "Disposal Arena",
-                    encountering_type = "After Everyone Dies"
-                }
-            };
+                LocationView location = new LocationView();
+
+                location.image = dbLocation.image ?? "";
+                location.name = dbLocation.name;
+                location.encountering_type = dbLocation.encountering_type ?? "";
+
+                locations.Add(location);
+            }
+
+            return locations;
         }
 
         public static List<ShopItemView> GetShopItems(List<string> types)
@@ -137,57 +135,36 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static List<ValuableView> GetValuables()
         {
-            return new List<ValuableView>
+            List<Valuable> dbValuables = db.Valuables
+                .Include(v => v.value)
+                .Include(v => v.location)
+                .OrderBy(v => v.name).ToList();
+
+            List<ValuableView> valuables = new List<ValuableView>();
+
+            foreach (Valuable dbValuable in dbValuables)
             {
-                new ValuableView {
-                    image = "toy_monkey.png",
-                    name = "Toy Monkey",
-                    description = "It is a toy monkey carrying a pair of cymbals and wearing a red shirt.",
-                    size = "Small",
-                    durability_type = "Strong",
-                    value_type = "Cheap+",
-                    min_value = 900,
-                    max_value = 1100,
-                    mass = 1.0,
-                    strength_breakpoint = 0,
-                    impact_damage = "0/5/10/15",
-                    location = "Headman Manor",
-                    trap_description = "When held has a chance to begin banging cymbals while creating noise with a range of 17.5 units.",
-                    effect = ""
-                },
-                new ValuableView {
-                    image = "uranium_plate.png",
-                    name = "Uranium Plate",
-                    description = "While holding it, player's screen slowly gains a light-green vignette and the plate starts making Geiger counter sounds. When broken it releases toxic fumes which linger for about 6 seconds, dealing 5 damage to players and 10 damage to monsters on an interval of about 0.73 seconds.",
-                    size = "Small",
-                    durability_type = "Weak",
-                    value_type = "Medium",
-                    min_value = 2000,
-                    max_value = 3000,
-                    mass = 0.5,
-                    strength_breakpoint = 0,
-                    impact_damage = "0/2/5/8",
-                    location = "Headman Manor",
-                    trap_description = "",
-                    effect = "Creates toxic clouds when broken."
-                },
-                new ValuableView {
-                    image = "gumball_machine.png",
-                    name = "Gumball Machine",
-                    description = "The Gumball Machine will create a hypno-esque effect when held by a semibot's grabber, this will force the holder and all nearby players to look at the Gumball Machine with the before mentioned spiral effect. ",
-                    size = "Medium",
-                    durability_type = "Default",
-                    value_type = "High",
-                    min_value = 5500,
-                    max_value = 7500,
-                    mass = 2.0,
-                    strength_breakpoint = 0,
-                    impact_damage = "0/10/20/30",
-                    location = "Museum of Human Art",
-                    trap_description = "",
-                    effect = "Forces player to look at it while hypnotizing them."
-                }
-            };
+                ValuableView valuable = new ValuableView();
+
+                valuable.image = dbValuable.image ?? "";
+                valuable.name = dbValuable.name;
+                valuable.description = dbValuable.description ?? "";
+                valuable.effect = dbValuable.effect ?? "";
+                valuable.size = dbValuable.size ?? "";
+                valuable.durability_type = dbValuable.durability_type ?? "";
+                valuable.value_type = dbValuable.value?.type ?? "";
+                valuable.min_value = dbValuable.value?.min_value ?? -1;
+                valuable.max_value = dbValuable.value?.max_value ?? -1;
+                valuable.mass = dbValuable.mass ?? -1;
+                valuable.strength_breakpoint = dbValuable.strength_breakpoint ?? -1;
+                valuable.impact_damage = dbValuable.impact_damage ?? "";
+                valuable.location = dbValuable.location?.name ?? "Any";
+                valuable.trap_description = dbValuable.trap_description ?? "";
+
+                valuables.Add(valuable);
+            }
+
+            return valuables;
         }
 
         public static List<MonsterView> GetMonsters()
