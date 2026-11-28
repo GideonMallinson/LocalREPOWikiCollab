@@ -4,6 +4,7 @@ namespace LocalREPOWikiDatabase.Views
 {
     public class MonsterView
     {
+        public int id;
         public string image;
         public string name;
         public int level;
