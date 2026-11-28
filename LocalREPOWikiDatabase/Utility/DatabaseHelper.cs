@@ -106,6 +106,8 @@ namespace LocalREPOWikiDatabase.Utility
                 return id;
         }
 
+        // SHOP ITEMS
+
         public static List<ShopItemView> GetShopItems(List<string> types)
         {
             return GetShopItems().Where(i => types.Contains(i.type)).ToList();
@@ -143,7 +145,7 @@ namespace LocalREPOWikiDatabase.Utility
             {
 
                 ShopItemView shopItem;
-
+                
                 if (dbDrones.TryGetValue(dbShopItem.id, out Drone dbDrone))
                 {
                     DroneView trueItem = new DroneView();
@@ -177,6 +179,8 @@ namespace LocalREPOWikiDatabase.Utility
                     shopItem = new ShopItemView();
                 }
 
+                shopItem.id = dbShopItem.id;
+
                 shopItem.name = dbShopItem.name;
                 shopItem.image = dbShopItem.image ?? "";
                 shopItem.type = dbShopItem.type;
@@ -191,6 +195,187 @@ namespace LocalREPOWikiDatabase.Utility
 
             return shopItems;
         }
+
+        public static ShopItemView GetShopItem(int id)
+        {
+            ShopItem dbShopItem = db.ShopItems.Where(i => i.id == id).FirstOrDefault();
+
+            Dictionary<int, Drone> dbDrones = db.Drones.ToDictionary(d => d.shop_item_id);
+            Dictionary<int, Weapon> dbWeapons = db.Weapons.Include(w => w.monster_damage).ToDictionary(d => d.shop_item_id);
+            Dictionary<int, Explosive> dbExplosives = db.Explosives.Include(e => e.monster_damage).ToDictionary(d => d.shop_item_id);
+
+            ShopItemView shopItem;
+            
+            if (dbDrones.TryGetValue(dbShopItem.id, out Drone dbDrone))
+            {
+                DroneView trueItem = new DroneView();
+            
+                trueItem.durability = dbDrone.durability ?? -1;
+            
+                shopItem = trueItem;
+            }
+            else if (dbWeapons.TryGetValue(dbShopItem.id, out Weapon dbWeapon))
+            {
+                WeaponView trueItem = new WeaponView();
+            
+                trueItem.durability = dbWeapon.durability ?? -1;
+                trueItem.player_damage = dbWeapon.player_damage ?? -1;
+                trueItem.monster_damage = dbWeapon.monster_damage?.max_damage ?? -1;
+            
+                shopItem = trueItem;
+            }
+            else if (dbExplosives.TryGetValue(dbShopItem.id, out Explosive dbExplosive))
+            {
+                ExplosiveView trueItem = new ExplosiveView();
+                trueItem.player_damage = dbExplosive.player_damage ?? -1;
+                trueItem.monster_damages = new ItemMonsterDamageView
+                {
+                    min_damage = dbExplosive.monster_damage?.min_damage ?? -1,
+                    max_damage = dbExplosive.monster_damage?.max_damage ?? -1
+                };
+                trueItem.range = dbExplosive.range ?? -1;
+            
+                shopItem = trueItem;
+            }
+            else
+            {
+                shopItem = new ShopItemView();
+            }
+
+            shopItem.id = dbShopItem.id;
+            shopItem.name = dbShopItem.name;
+            shopItem.image = dbShopItem.image ?? "";
+            shopItem.type = dbShopItem.type;
+            shopItem.description = dbShopItem.description ?? "";
+            shopItem.effect = dbShopItem.effect ?? "";
+            shopItem.min_cost = dbShopItem.min_cost ?? -1;
+            shopItem.max_cost = dbShopItem.max_cost ?? -1;
+            shopItem.max_in_shop = dbShopItem.max_in_shop ?? -1;
+
+            return shopItem;
+        }
+
+        public static int CreateShopItem(ShopItemFullView shopItem)
+        {
+            ShopItem dbShopItem = db.ShopItems.Add(new ShopItem
+            {
+                image = shopItem.image,
+                name = shopItem.name,
+                type = shopItem.type,
+                description = shopItem.description,
+                effect = shopItem.effect,
+                min_cost = shopItem.min_cost,
+                max_cost = shopItem.max_cost,
+                max_in_shop = shopItem.max_in_shop
+            }).Entity;
+
+            if (shopItem.type == "Drone")
+            {
+                Drone dbDrone = db.Drones.Add(new Drone
+                {
+                    durability = shopItem.durability,
+                    shop_item = dbShopItem
+                }).Entity;
+            }
+            else if (shopItem.type == "Ranged Weapon" || shopItem.type == "Melee Weapon")
+            {
+                Weapon dbWeapon = db.Weapons.Add(new Weapon
+                {
+                    durability = shopItem.durability,
+                    player_damage = shopItem.player_damage,
+                    monster_damage = new ItemMonsterDamage
+                    {
+                        max_damage = shopItem.monster_damage
+                    },
+                    shop_item = dbShopItem
+                }).Entity;
+            }
+            else if (shopItem.type == "Explosive")
+            {
+                Explosive dbExplosive = db.Explosives.Add(new Explosive
+                {
+                    player_damage = shopItem.player_damage,
+                    range = shopItem.range,
+                    monster_damage = new ItemMonsterDamage
+                    {
+                        max_damage = shopItem.monster_damages.max_damage,
+                        min_damage = shopItem.monster_damages.min_damage
+                    },
+                    shop_item = dbShopItem
+                }).Entity;
+            }
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return dbShopItem.id;
+        }
+
+        public static int UpdateShopItem(ShopItemFullView shopItem)
+        {
+            ShopItem dbShopItem = db.ShopItems.Update(db.ShopItems.Where(i => i.id == shopItem.id).FirstOrDefault()).Entity;
+
+            Drone? dbDrone = null;
+            Weapon? dbWeapon = null;
+            Explosive? dbExplosive = null;
+
+            if (shopItem.type == "Drone")
+                dbDrone = db.Drones.Update(db.Drones.Where(i => i.shop_item_id == shopItem.id).FirstOrDefault()).Entity;
+            else if (shopItem.type == "Ranged Weapon" || shopItem.type == "Melee Weapon")
+                dbWeapon = db.Weapons.Update(db.Weapons.Where(i => i.shop_item_id == shopItem.id).Include(i => i.monster_damage).FirstOrDefault()).Entity;
+            else if (shopItem.type == "Explosive")
+                dbExplosive = db.Explosives.Update(db.Explosives.Where(i => i.shop_item_id == shopItem.id).FirstOrDefault()).Entity;
+
+            dbShopItem.image = shopItem.image;
+            dbShopItem.name = shopItem.name;
+            dbShopItem.type = shopItem.type;
+            dbShopItem.description = shopItem.description;
+            dbShopItem.effect = shopItem.effect;
+            dbShopItem.min_cost = shopItem.min_cost;
+            dbShopItem.max_cost = shopItem.max_cost;
+            dbShopItem.max_in_shop = shopItem.max_in_shop;
+
+            if (dbDrone != null)
+            {
+                dbDrone.durability = shopItem.durability;
+            }
+            else if (dbWeapon != null)
+            {
+                dbWeapon.durability = shopItem.durability;
+                dbWeapon.player_damage = shopItem.player_damage;
+                dbWeapon.monster_damage.max_damage = shopItem.monster_damage;
+            }
+            else if (dbExplosive != null)
+            {
+                dbExplosive.player_damage = shopItem.player_damage;
+                dbExplosive.range = shopItem.range;
+                dbExplosive.monster_damage.max_damage = shopItem.monster_damages.max_damage;
+                dbExplosive.monster_damage.min_damage = shopItem.monster_damages.min_damage;
+            }
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return dbShopItem.id;
+        }
+
+        public static int DeleteShopItem(int id)
+        {
+            db.Remove(db.ShopItems.Where(l => l.id == id).FirstOrDefault());
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return id;
+        }
+
+        // VALUABLES
 
         public static List<ValuableView> GetValuables(string location)
         {
@@ -212,6 +397,7 @@ namespace LocalREPOWikiDatabase.Utility
             {
                 ValuableView valuable = new ValuableView();
 
+                valuable.id = dbValuable.id;
                 valuable.image = dbValuable.image ?? "";
                 valuable.name = dbValuable.name;
                 valuable.description = dbValuable.description ?? "";
@@ -231,6 +417,121 @@ namespace LocalREPOWikiDatabase.Utility
             }
 
             return valuables;
+        }
+
+        public static ValuableView GetValuable(int id)
+        {
+            Valuable dbValuable = db.Valuables
+                .Where(v => v.id == id)
+                .Include(v => v.value)
+                .Include(v => v.location)
+                .FirstOrDefault();
+
+            ValuableView valuable = new ValuableView();
+
+            valuable.id = dbValuable.id;
+            valuable.image = dbValuable.image ?? "";
+            valuable.name = dbValuable.name;
+            valuable.description = dbValuable.description ?? "";
+            valuable.effect = dbValuable.effect ?? "";
+            valuable.size = dbValuable.size ?? "";
+            valuable.durability_type = dbValuable.durability_type ?? "";
+            valuable.value_type = dbValuable.value?.type ?? "";
+            valuable.min_value = dbValuable.value?.min_value ?? -1;
+            valuable.max_value = dbValuable.value?.max_value ?? -1;
+            valuable.mass = dbValuable.mass ?? -1;
+            valuable.strength_breakpoint = dbValuable.strength_breakpoint ?? -1;
+            valuable.impact_damage = dbValuable.impact_damage ?? "";
+            valuable.location = dbValuable.location?.name ?? "Any";
+            valuable.trap_description = dbValuable.trap_description ?? "";
+
+            return valuable;
+        }
+
+        public static int CreateValuable(ValuableView valuable)
+        {
+            Valuable dbValuable = db.Add(new Valuable
+            {
+                image = valuable.image,
+                name = valuable.name,
+                description = valuable.description,
+                effect = valuable.effect,
+                size = valuable.size,
+                durability_type = valuable.durability_type,
+                mass = valuable.mass,
+                impact_damage = valuable.impact_damage,
+                trap_description = valuable.trap_description,
+                strength_breakpoint = valuable.strength_breakpoint,
+            }).Entity;
+
+            ValuableValue value = db.ValuableValues.Where(v => v.type == valuable.value_type).FirstOrDefault();
+            if (value == null)
+                value = db.ValuableValues.Add(new ValuableValue
+                {
+                    max_value = valuable.max_value,
+                    min_value = valuable.min_value,
+                    type = valuable.value_type
+                }).Entity;
+
+            dbValuable.value = value;
+
+            dbValuable.location = db.Locations.Where(l => l.name == valuable.location).FirstOrDefault();
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return dbValuable.id;
+        }
+
+        public static int UpdateValuable(ValuableView valuable)
+        {
+            Valuable dbValuable = db.Update(db.Valuables.Where(v => v.id == valuable.id).FirstOrDefault()).Entity;
+            
+            dbValuable.image = valuable.image;
+            dbValuable.name = valuable.name;
+            dbValuable.description = valuable.description;
+            dbValuable.effect = valuable.effect;
+            dbValuable.size = valuable.size;
+            dbValuable.durability_type = valuable.durability_type;
+            dbValuable.mass = valuable.mass;
+            dbValuable.impact_damage = valuable.impact_damage;
+            dbValuable.strength_breakpoint = valuable.strength_breakpoint;
+            dbValuable.trap_description = valuable.trap_description;
+
+
+            ValuableValue value = db.ValuableValues.Where(v => v.type == valuable.value_type).FirstOrDefault();
+            if (value == null)
+                value = db.ValuableValues.Add(new ValuableValue
+                {
+                    max_value = valuable.max_value,
+                    min_value = valuable.min_value,
+                    type = valuable.value_type
+                }).Entity;
+
+            dbValuable.value = value;
+
+            dbValuable.location = db.Locations.Where(l => l.name == valuable.location).FirstOrDefault();
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return dbValuable.id;
+        }
+
+        public static int DeleteValuable(int id)
+        {
+            db.Remove(db.Valuables.Where(v => v.id == id).FirstOrDefault());
+
+            int success = db.SaveChanges();
+
+            if (success <= 0)
+                return -1;
+            else
+                return id;
         }
 
         // MONSTERS

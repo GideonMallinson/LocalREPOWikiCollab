@@ -2,6 +2,7 @@
 {
     public class ShopItemView
     {
+        public int id;
         public string image;
         public string name;
         public string type;
