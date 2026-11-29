@@ -41,6 +41,16 @@ namespace LocalREPOWikiDatabase.Data
         public DbSet<Weapon> Weapons { get; set; }
         public DbSet<Explosive> Explosives { get; set; }
         public DbSet<ItemMonsterDamage> ItemMonsterDamages { get; set; }
+        public DbSet<LocationSummary> LocationSummary { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<LocationSummary>(eb =>
+            {
+                eb.HasNoKey();
+                eb.ToView("LocationSummary");
+            });
+        }
 
     }
 }

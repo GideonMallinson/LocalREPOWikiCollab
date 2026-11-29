@@ -20,7 +20,34 @@ namespace LocalREPOWikiDatabase.Utility
             db = new AppDbContext(Path.Combine(dir, "wiki.db"));
         }
 
+        public static void InitializeView()
+        {
+            db.Database.EnsureCreated();
+            db.Database.ExecuteSqlRaw("DROP VIEW LocationSummary");
+            db.Database.ExecuteSqlRaw(@"
+                CREATE VIEW IF NOT EXISTS LocationSummary AS
+                SELECT l.name as location, COUNT(v.id) as valuable_count FROM Location as l
+                LEFT JOIN Valuable as v ON l.id == v.location_id
+                GROUP BY l.id;");
+        }
+
         // LOCATIONS
+
+        public static List<LocationSummaryView> GetLocationSummaries()
+        {
+            List<LocationSummary> dbSummaries = db.LocationSummary.ToList();
+
+            List<LocationSummaryView> summaries = new List<LocationSummaryView>();
+
+            foreach (LocationSummary dbSummary in dbSummaries)
+                summaries.Add(new LocationSummaryView
+                {
+                    location = dbSummary.location,
+                    valuable_count = dbSummary.valuable_count
+                });
+
+            return summaries;
+        }
 
         public static List<LocationView> GetLocations()
         {
@@ -48,6 +75,8 @@ namespace LocalREPOWikiDatabase.Utility
 
             Location dbLocation = db.Locations.Where(l => l.id == id)
                 .FirstOrDefault();
+
+            if (dbLocation == null) return null;
 
             LocationView location = new LocationView
             {
@@ -82,6 +111,8 @@ namespace LocalREPOWikiDatabase.Utility
             Location dbLocation = db.Locations.Where(l => l.id == location.id)
                 .FirstOrDefault();
 
+            if (dbLocation == null) return -1;
+
             dbLocation.name = location.name;
             dbLocation.encountering_type = location.encountering_type;
             dbLocation.image = location.image;
@@ -96,12 +127,16 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static int DeleteLocation(int id)
         {
-            db.Remove(db.Locations.Where(l => l.id == id).FirstOrDefault());
+            Location dbLocation = db.Locations.Where(l => l.id == id).FirstOrDefault();
+
+            if (dbLocation == null) return -1;
+
+            db.Remove(dbLocation);
 
             int success = db.SaveChanges();
 
             if (success <= 0)
-                return -1;
+                return -2;
             else
                 return id;
         }
@@ -199,6 +234,8 @@ namespace LocalREPOWikiDatabase.Utility
         public static ShopItemView GetShopItem(int id)
         {
             ShopItem dbShopItem = db.ShopItems.Where(i => i.id == id).FirstOrDefault();
+
+            if (dbShopItem == null) return null;
 
             Dictionary<int, Drone> dbDrones = db.Drones.ToDictionary(d => d.shop_item_id);
             Dictionary<int, Weapon> dbWeapons = db.Weapons.Include(w => w.monster_damage).ToDictionary(d => d.shop_item_id);
@@ -317,6 +354,8 @@ namespace LocalREPOWikiDatabase.Utility
         {
             ShopItem dbShopItem = db.ShopItems.Update(db.ShopItems.Where(i => i.id == shopItem.id).FirstOrDefault()).Entity;
 
+            if (dbShopItem == null) return -1;
+
             Drone? dbDrone = null;
             Weapon? dbWeapon = null;
             Explosive? dbExplosive = null;
@@ -427,6 +466,8 @@ namespace LocalREPOWikiDatabase.Utility
                 .Include(v => v.location)
                 .FirstOrDefault();
 
+            if (dbValuable == null) return null;
+
             ValuableView valuable = new ValuableView();
 
             valuable.id = dbValuable.id;
@@ -488,7 +529,9 @@ namespace LocalREPOWikiDatabase.Utility
         public static int UpdateValuable(ValuableView valuable)
         {
             Valuable dbValuable = db.Update(db.Valuables.Where(v => v.id == valuable.id).FirstOrDefault()).Entity;
-            
+
+            if (dbValuable == null) return -1;
+
             dbValuable.image = valuable.image;
             dbValuable.name = valuable.name;
             dbValuable.description = valuable.description;
@@ -517,19 +560,23 @@ namespace LocalREPOWikiDatabase.Utility
             int success = db.SaveChanges();
 
             if (success <= 0)
-                return -1;
+                return -2;
             else
                 return dbValuable.id;
         }
 
         public static int DeleteValuable(int id)
         {
-            db.Remove(db.Valuables.Where(v => v.id == id).FirstOrDefault());
+            Valuable dbValuable = db.Valuables.Where(v => v.id == id).FirstOrDefault();
+
+            if (dbValuable == null) return -1;
+
+            db.Remove(dbValuable);
 
             int success = db.SaveChanges();
 
             if (success <= 0)
-                return -1;
+                return -2;
             else
                 return id;
         }
@@ -538,12 +585,16 @@ namespace LocalREPOWikiDatabase.Utility
 
         public static int DeleteMonster(int id)
         {
-            db.Remove(db.Monsters.Where(m => m.id == id).FirstOrDefault());
+            Monster dbMonster = db.Monsters.Where(m => m.id == id).FirstOrDefault();
+
+            if (dbMonster == null) return -1;
+
+            db.Remove(dbMonster);
 
             int success = db.SaveChanges();
 
             if (success <= 0)
-                return -1;
+                return -2;
             else
                 return id;
         }
@@ -603,6 +654,8 @@ namespace LocalREPOWikiDatabase.Utility
         {
             Monster dbMonster = db.Update(db.Monsters.Where(m => m.id == monster.id).FirstOrDefault()).Entity;
 
+            if (dbMonster == null) return -1;
+
             dbMonster.health = monster.health;
             dbMonster.behavior = monster.behavior;
             dbMonster.image = monster.image;
@@ -647,7 +700,7 @@ namespace LocalREPOWikiDatabase.Utility
             int success = db.SaveChanges();
 
             if (success <= 0)
-                return -1;
+                return -2;
             else
                 return dbMonster.id;
         }
@@ -663,6 +716,8 @@ namespace LocalREPOWikiDatabase.Utility
                 .Include(m => m.orb_value)
                 .Include(m => m.tips)
                 .FirstOrDefault();
+
+            if (dbMonster == null) return null;
 
             MonsterView monster = new MonsterView();
             monster.id = dbMonster.id;

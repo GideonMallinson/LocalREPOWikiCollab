@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using LocalREPOWikiDatabase.Utility;
 using LocalREPOWikiDatabase.Views;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 const string API_KEY = "123456"; // all very secure I know
 
@@ -23,6 +24,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 DatabaseHelper.Initialize();
+DatabaseHelper.InitializeView();
 
 // MONSTERS
 
@@ -50,7 +52,7 @@ app.MapPost("/api/monster/", (MonsterRequest req) =>
     if (created != -1)
         return Results.Ok(created);
     else
-        return Results.BadRequest();
+        return Results.NotFound();
 });
 
 app.MapPut ("/api/monster/{id}", (int id, MonsterRequest req) =>
@@ -62,10 +64,12 @@ app.MapPut ("/api/monster/{id}", (int id, MonsterRequest req) =>
 
     var updated = DatabaseHelper.UpdateMonster(req.monster);
 
-    if (updated != -1)
-        return Results.Ok(updated);
-    else
+    if (updated == -1)
+        return Results.NotFound();
+    else if (updated == -2)
         return Results.BadRequest();
+    else
+        return Results.Ok(updated);
 });
 
 app.MapDelete("/api/monster/{id}", (int id, [FromBody] Key key) =>
@@ -75,10 +79,12 @@ app.MapDelete("/api/monster/{id}", (int id, [FromBody] Key key) =>
 
     var created = DatabaseHelper.DeleteMonster(id);
 
-    if (created != -1)
-        return Results.Ok();
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
+        return Results.InternalServerError();
     else
-        return Results.BadRequest();
+        return Results.Ok();
 });
 
 // LOCATIONS
@@ -94,7 +100,10 @@ app.MapGet("/api/location/{id}", (int id) =>
 {
     var location = DatabaseHelper.GetLocation(id);
 
-    return Results.Ok(location);
+    if (location == null)
+        return Results.NotFound();
+    else
+        return Results.Ok();
 });
 
 app.MapPost("/api/location/", (LocationRequest req) =>
@@ -119,10 +128,12 @@ app.MapPut("/api/location/{id}", (int id, LocationRequest req) =>
 
     var created = DatabaseHelper.UpdateLocation(req.location);
 
-    if (created != -1)
-        return Results.Ok(created);
-    else
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
         return Results.BadRequest();
+    else
+        return Results.Ok(created);
 });
 
 app.MapDelete("/api/location/{id}", (int id, [FromBody] Key key) =>
@@ -132,10 +143,12 @@ app.MapDelete("/api/location/{id}", (int id, [FromBody] Key key) =>
 
     var created = DatabaseHelper.DeleteLocation(id);
 
-    if (created != -1)
-        return Results.Ok();
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
+        return Results.InternalServerError();
     else
-        return Results.BadRequest();
+        return Results.Ok(created);
 });
 
 // VALUABLES
@@ -151,7 +164,10 @@ app.MapGet("/api/valuable/{id}", (int id) =>
 {
     var location = DatabaseHelper.GetValuable(id);
 
-    return Results.Ok(location);
+    if (location == null)
+        return Results.NotFound();
+    else
+        return Results.Ok();
 });
 
 app.MapPost("/api/valuable/", (ValuableRequest req) =>
@@ -176,10 +192,12 @@ app.MapPut("/api/valuable/{id}", (int id, ValuableRequest req) =>
 
     var created = DatabaseHelper.UpdateValuable(req.valuable);
 
-    if (created != -1)
-        return Results.Ok(created);
-    else
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
         return Results.BadRequest();
+    else
+        return Results.Ok(created);
 });
 
 app.MapDelete("/api/valuable/{id}", (int id, [FromBody] Key key) =>
@@ -189,10 +207,12 @@ app.MapDelete("/api/valuable/{id}", (int id, [FromBody] Key key) =>
 
     var created = DatabaseHelper.DeleteValuable(id);
 
-    if (created != -1)
-        return Results.Ok();
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
+        return Results.InternalServerError();
     else
-        return Results.BadRequest();
+        return Results.Ok(created);
 });
 
 // SHOP ITEMS
@@ -212,6 +232,8 @@ app.MapGet("/api/shopitem/", () =>
 app.MapGet("/api/shopitem/{id}", (int id) =>
 {
     var item = DatabaseHelper.GetShopItem(id);
+
+    if (item == null) return Results.NotFound();
 
     var returnedItem = (object)item;
 
@@ -240,10 +262,12 @@ app.MapPut("/api/shopitem/{id}", (int id, ShopItemRequest req) =>
 
     var created = DatabaseHelper.UpdateShopItem(req.shop_item);
 
-    if (created != -1)
-        return Results.Ok(created);
-    else
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
         return Results.BadRequest();
+    else
+        return Results.Ok(created);
 });
 
 app.MapDelete("/api/shopitem/{id}", (int id, [FromBody] Key key) =>
@@ -253,10 +277,21 @@ app.MapDelete("/api/shopitem/{id}", (int id, [FromBody] Key key) =>
 
     var created = DatabaseHelper.DeleteShopItem(id);
 
-    if (created != -1)
-        return Results.Ok();
+    if (created == -1)
+        return Results.NotFound();
+    else if (created == -2)
+        return Results.InternalServerError();
     else
-        return Results.BadRequest();
+        return Results.Ok(created);
+});
+
+// Required view
+
+app.MapGet("/api/location/summary", () =>
+{
+    var summaries = DatabaseHelper.GetLocationSummaries();
+
+    return Results.Ok(summaries);
 });
 
 app.Run();
