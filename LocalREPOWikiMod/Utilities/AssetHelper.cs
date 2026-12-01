@@ -3,6 +3,7 @@
  */
 
 using REPOLib;
+using System;
 using System.Collections;
 using System.IO;
 using System.Reflection;
@@ -20,6 +21,7 @@ namespace LocalRepoWiki.Utilities
          * Triggers the loading of all bundles from SkillFern.bundle
          */
         public static void LoadBundles() {
+            Assembly.LoadFrom(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "LocalREPOWikiMod.dll"));
             BundleLoader.LoadBundle(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "LocalREPOWiki.bundle"), OnBundleLoaded, loadContents: true);
         }
 
@@ -33,6 +35,12 @@ namespace LocalRepoWiki.Utilities
 
             loaded = true;
 
+
+            Plugin.LogInfo("All assets:");
+            string[] strings = bundle.GetAllAssetNames();
+            foreach (string s in strings)
+                Plugin.LogInfo(s);
+            
             yield break;
         }
         public static GameObject GetPrefab(string prefab) {
