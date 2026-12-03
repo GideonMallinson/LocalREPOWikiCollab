@@ -1,3 +1,4 @@
+using LocalRepoWiki.Utilities;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -13,7 +14,12 @@ public static class ImageManager
         string key = Path.GetFileNameWithoutExtension(filename);
         if (cache.TryGetValue(key, out Sprite cached))
             return cached;
-        Sprite sprite = Resources.Load<Sprite>("Images/" + key);
+        Sprite sprite;
+        
+        if (Application.isEditor)
+            sprite = Resources.Load<Sprite>("Images/" + key);
+        else
+            sprite = AssetHelper.bundle.LoadAsset<Sprite>("assets/mods/localrepowiki/resources/images/" + filename);
 
         if (sprite == null)
             Debug.Log("NULL");
