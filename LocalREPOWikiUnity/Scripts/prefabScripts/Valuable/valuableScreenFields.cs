@@ -44,9 +44,9 @@ public class valuableScreenFields : MonoBehaviour
         durabilityTxt.text = $"Durability: {m.durability_type}";
         damageTxt.text = $"Damage: {m.impact_damage}";
         locationTxt.text = $"Location: {m.location}";
-        effectTxt.text = $"Effect: {m.effect}";
-        trapTxt.text = $"Trap: {m.trap_description}";
-        descriptionTxt.text = $"Description: {m.description }";
+        effectTxt.text = $"{m.effect}";
+        trapTxt.text = $"{m.trap_description}";
+        descriptionTxt.text = $"{m.description }";
 
         var sprite = ImageManager.GetSprite(m.image);
         if (sprite != null) valuableImage.sprite = sprite;

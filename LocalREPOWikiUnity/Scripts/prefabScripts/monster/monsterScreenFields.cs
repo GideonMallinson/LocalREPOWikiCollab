@@ -44,12 +44,23 @@ public class monsterScreenFields : MonoBehaviour
         mass.text = $"Mass: {m.mass}";
         orb.text = $"Orb Value: {m.min_orb_value} - {m.max_orb_value}";
         crouch.text = $"Crouch: {m.crouched_attack}";
-        damage.text = $"Damage: {m.damages}";
+        damage.text = $"Damage: ";
+        foreach (MonsterDamageView damageEntry in m.damages)
+        {
+            damage.text += $"{damageEntry.type}:{damageEntry.amount} ";
+        }
         ability.text = $"{m.ability}";
         behavior.text = $"{m.behavior}";
-        detection.text = $"{m.detection_types}";
-        tips.text = $"{m.tips}";
-
+        detection.text = $"Detection --\n";
+        foreach (string entry in m.detection_types)
+        {
+            detection.text += $"{entry} \n";
+        }
+        tips.text = $"";
+        foreach (string entry in m.tips)
+        {
+            tips.text += $"{entry} \n";
+        }
         var sprite = ImageManager.GetSprite(m.image);
         if (sprite != null) monsterImage.sprite = sprite;
     }

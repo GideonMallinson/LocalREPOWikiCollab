@@ -16,8 +16,8 @@ public class locationsPrefabSetting : MonoBehaviour
     public void Set(LocationView location)
     {
         var v = location;
-        nameText.text = $"Name: {v.name}";
-        descriptionText.text = $"Encountering Type: {v.encountering_type}";
+        nameText.text = $"{v.name}";
+        descriptionText.text = $"{v.encountering_type}";
         locationImage.sprite = ImageManager.GetSprite(v.image);
     }
 

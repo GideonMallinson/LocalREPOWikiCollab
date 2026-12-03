@@ -50,9 +50,13 @@ public class itemScreenFields : MonoBehaviour
         if (m.type == "Melee Weapon" || m.type == "Ranged Weapon")
         {
             WeaponView n = (WeaponView)m;
+            
             line1Txt.text = $"Durability: {n.durability}";
+            if (n.durability == -1) line1Txt.text = $"Durability: Unknown";
             line2Txt.text = $"Player Damage: {n.player_damage}";
+            if (n.player_damage == -1) line2Txt.text = $"Player Damage: Unknown";
             line3Txt.text = $"Monster Damage: {n.monster_damage}";
+            if (n.monster_damage == -1) line3Txt.text = $"Monster Damage: Unknown";
         }
         if (m.type == "Explosive")
         {
