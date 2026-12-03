@@ -118,7 +118,7 @@ namespace LocalRepoWiki.Custom
         {
             Plugin.LogInfo("Going back!");
             WikiPage previousPage = currentPage.GoPrevious();
-            Destroy(currentPage.gameObject);
+            DestroyImmediate(currentPage.gameObject);
             currentPage = previousPage;
         }
 
